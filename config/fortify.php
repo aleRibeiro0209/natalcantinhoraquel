@@ -161,7 +161,7 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Features::registration(), // cadastro público desativado: o admin é criado pelo seeder
         Features::resetPasswords(),
         Features::emailVerification(),
         Features::twoFactorAuthentication([
@@ -169,9 +169,9 @@ return [
             'confirmPassword' => true,
             // 'window' => 0
         ]),
-        Features::passkeys([
-            'confirmPassword' => true,
-        ]),
+        // Features::passkeys([ // login por passkey desativado
+        //     'confirmPassword' => true,
+        // ]),
     ],
 
 ];

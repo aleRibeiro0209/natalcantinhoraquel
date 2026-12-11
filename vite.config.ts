@@ -15,6 +15,10 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
+                bunny('Arvo', { weights: [400, 700] }),
+                bunny('Asap', { weights: [400, 500, 700] }),
+                bunny('Gochi Hand', { weights: [400] }),
+                bunny('IBM Plex Mono', { weights: [400, 500] }),
             ],
         }),
         inertia(),

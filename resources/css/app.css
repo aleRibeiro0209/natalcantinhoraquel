@@ -13,6 +13,23 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
+    --font-display: 'Arvo', ui-serif, Georgia, serif;
+    --font-body: 'Asap', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-hand: 'Gochi Hand', cursive;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    --color-sage: #dde7cf;
+    --color-sage-dark: #c5dab8;
+    --color-berry: #b9472f;
+    --color-berry-dark: #93311f;
+    --color-pine: #2e4a3c;
+    --color-pine-light: #4b5f2f;
+    --color-gold: #e6d27a;
+    --color-cream: #f5f7ee;
+    --color-blush: #f5d9d4;
+    --color-rose: #f1c9bf;
+    --color-ink: #1b2f2a;
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
@@ -140,4 +157,43 @@
     body {
         @apply bg-background text-foreground;
     }
+}
+
+/* ---------- Natal: neve e animações ---------- */
+@keyframes snowfall {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+    100% { transform: translate3d(var(--drift, 20px), 110vh, 0) rotate(360deg); }
+}
+
+.snowflake {
+    position: absolute;
+    top: -10vh;
+    color: white;
+    pointer-events: none;
+    user-select: none;
+    animation: snowfall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes step-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step-in {
+    animation: step-in 0.35s ease-out both;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.twinkle {
+    animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowflake, .twinkle, .step-in { animation: none; }
+    .snowflake { display: none; }
 }
