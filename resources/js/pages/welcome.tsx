@@ -26,13 +26,8 @@ export default function Welcome({
 
     return (
         <>
-            <Head title="Nosso Natal está chegando!">
-                <meta
-                    name="description"
-                    content="Confirme sua presença no Natal do Cantinho da Raquel — 24 e 25 de dezembro às 20h."
-                />
-                <meta name="theme-color" content="#2e4a3c" />
-            </Head>
+            {/* Meta tags de compartilhamento ficam em resources/views/partials/meta.blade.php */}
+            <Head title="Nosso Natal está chegando!" />
 
             <div className="min-h-screen bg-sage font-body text-ink">
                 {/* ---------- Hero ---------- */}
